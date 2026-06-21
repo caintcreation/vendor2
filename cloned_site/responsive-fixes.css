@@ -1,0 +1,47 @@
+html, body {
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 767.98px) {
+  .hidden.md\:flex {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px 14px;
+  }
+
+  .hidden.md\:flex > a {
+    font-size: 12px;
+  }
+
+  .md\:hidden {
+    display: none !important;
+  }
+
+  .container.mx-auto.px-4.h-16.flex.items-center.justify-between {
+    height: auto;
+    min-height: 68px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .container.mx-auto.px-4.h-16.flex.items-center.justify-between > a:first-child {
+    flex: 0 0 auto;
+  }
+
+  .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3.gap-6 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3.gap-6 > * {
+    width: 100%;
+  }
+}

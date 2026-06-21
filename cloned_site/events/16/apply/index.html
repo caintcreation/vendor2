@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vendor Registration</title>
+  <link rel="icon" type="image/svg+xml" href="../../../../fonts/favicon.svg">
+  <link rel="stylesheet" href="../../../responsive-fixes.css">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #d9dee8;
+      --text: #18202f;
+      --muted: #6d7586;
+      --primary: #2f5cc8;
+      --primary-dark: #244bad;
+      --accent: #f3c64e;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .topbar {
+      height: 68px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      z-index: 20;
+    }
+    .brand { width: 52px; height: 30px; display: flex; align-items: center; justify-content: center; }
+    .brand svg { width: 42px; height: 24px; opacity: .85; }
+    .nav { display: flex; align-items: center; gap: 28px; }
+    .nav a { color: #7b8494; font-size: 13px; font-weight: 700; }
+    .nav a.active { color: #22324f; }
+    .cta { background: var(--primary); color: white !important; padding: 10px 18px; border-radius: 6px; box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+
+    .page { max-width: 1500px; margin: 0 auto; padding: 14px 16px 32px; }
+    .eyebrow { font-size: 36px; line-height: 1.05; font-weight: 700; margin: 0 0 6px; font-family: Georgia, 'Times New Roman', serif; }
+    .subtitle { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+
+    .layout { display: grid; grid-template-columns: minmax(300px, 30%) minmax(0, 1fr); gap: 22px; align-items: start; }
+    .sticky { position: sticky; top: 84px; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 1px 0 rgba(16,24,40,.02), 0 2px 8px rgba(16,24,40,.04); overflow: hidden; }
+    .event-photo { width: 100%; aspect-ratio: 0.73 / 1; object-fit: cover; object-position: center; }
+    .event-body { padding: 12px 12px 14px; }
+    .event-title { margin: 0 0 8px; font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.15; }
+    .event-meta { display: grid; gap: 7px; color: #687386; font-size: 12px; }
+    .event-meta span { display: flex; align-items: center; gap: 7px; }
+    .event-desc { margin: 12px 0 0; color: #6c7585; font-size: 11px; line-height: 1.5; }
+
+    .form-stack { display: grid; gap: 18px; }
+    .section { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 16px; box-shadow: 0 1px 0 rgba(16,24,40,.02); }
+    .section.agreement { border-color: #ead28d; background: #fffdf7; }
+    .section-title { margin: 0 0 16px; font-size: 16px; font-weight: 700; font-family: Georgia, 'Times New Roman', serif; }
+    .section-note { margin-top: -10px; margin-bottom: 14px; color: var(--muted); font-size: 12px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 12px; }
+    .field { display: grid; gap: 5px; }
+    .label { font-size: 12px; font-weight: 700; color: #3f4a5d; }
+    .input, .select, .textarea, .check-row {
+      width: 100%; border: 1px solid #d8dde6; border-radius: 4px; background: white; color: #556070;
+      padding: 9px 10px; font-size: 13px; outline: none;
+    }
+    .input::placeholder, .textarea::placeholder { color: #9aa3b2; }
+    .textarea { min-height: 74px; resize: vertical; }
+    .full { grid-column: 1 / -1; }
+
+    .days { display: grid; gap: 10px; }
+    .day-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .day-item {
+      border: 1px solid #d8dde6; border-radius: 4px; padding: 10px 12px; font-size: 12px; color: #344054;
+      display: flex; align-items: center; gap: 8px; background: white;
+    }
+
+    .checkgroup { display: grid; gap: 10px; }
+    .check { display: flex; gap: 10px; align-items: flex-start; font-size: 12px; line-height: 1.45; color: #324055; }
+    .check input { margin-top: 2px; }
+    .agreement-text { color: #475569; font-size: 12px; line-height: 1.5; margin: 0 0 10px; }
+    .rules { margin: 10px 0 0; padding-left: 18px; color: #445069; font-size: 12px; line-height: 1.55; }
+    .rules li { margin: 5px 0; }
+    .rules strong { display: inline-block; margin-top: 8px; }
+
+    .submit-wrap { margin-top: 14px; }
+    .submit {
+      width: 100%; border: 0; border-radius: 4px; background: var(--primary); color: white; font-size: 14px; font-weight: 700;
+      padding: 12px 16px; box-shadow: 0 1px 0 rgba(0,0,0,.08);
+    }
+
+    @media (max-width: 1100px) {
+      .layout { grid-template-columns: 1fr; }
+      .sticky { position: static; }
+    }
+    @media (max-width: 760px) {
+      .topbar { height: auto; padding: 12px; align-items: flex-start; gap: 12px; }
+      .nav { width: 100%; justify-content: flex-start; flex-wrap: wrap; gap: 8px 10px; }
+      .nav a { padding: 6px 0; }
+      .nav a.cta { width: 100%; text-align: center; padding: 10px 12px; }
+      .page { padding-inline: 10px; }
+      .eyebrow { font-size: 30px; }
+      .grid-2, .grid-3, .day-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../../../index.html" aria-label="Home">
+      <svg viewBox="0 0 120 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M10 28 L30 10 L50 28" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M20 28 L40 10 L60 28" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"></path>
+        <path d="M10 28 L30 10 L50 28 Z" fill="currentColor" opacity="0.08"></path>
+        <rect x="10" y="28" width="40" height="12" rx="1" fill="currentColor" opacity="0.12"></rect>
+        <rect x="10" y="27" width="40" height="3" rx="1" fill="currentColor"></rect>
+        <line x1="30" y1="10" x2="30" y2="40" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.3"></line>
+        <circle cx="30" cy="10" r="2.5" fill="currentColor"></circle>
+      </svg>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../../../index.html" class="active">Home</a>
+      <a href="../../../../events/index.html">Markets &amp; Events</a>
+      <a href="../../../../status/index.html">My Application</a>
+      <a href="../../../../events/index.html" class="cta">Become a Vendor</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1 class="eyebrow">Vendor Registration</h1>
+    <p class="subtitle">Applying for <strong>35th Annual Lake Placid Caladium Festival</strong> — Jul 24–26, 2026</p>
+
+    <div class="layout">
+      <aside class="sticky">
+        <div class="card">
+          <img class="event-photo" src="../../../images/caladium-festival-lake-placid-2026.png" alt="35th Annual Lake Placid Caladium Festival">
+          <div class="event-body">
+            <h2 class="event-title">35th Annual Lake Placid Caladium Festival</h2>
+            <div class="event-meta">
+              <span>📅 Jul 24–26, 2026</span>
+              <span>📍 Lake Placid, FL • Stuart Park, 113 E. Interlake Blvd., Lake Placid, FL 33852</span>
+            </div>
+            <p class="event-desc">
+              One of Florida's most beloved 3-day arts and craft shows, held at Stuart Park in the Caladium Capital of the World. Features 110+ vendors, free admission, live entertainment, a car and bike show with 25+ classes, and a vibrant community atmosphere celebrating local art and culture.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="form-stack" aria-label="Vendor application form">
+        <div class="section">
+          <h2 class="section-title">Personal Information</h2>
+          <div class="grid-2">
+            <div class="field full">
+              <label class="label" for="fullName">Full Name</label>
+              <input class="input" id="fullName" placeholder="Jane Doe" type="text">
+            </div>
+            <div class="field full">
+              <label class="label" for="businessName">Business Name</label>
+              <input class="input" id="businessName" placeholder="Jane's Ceramics" type="text">
+            </div>
+            <div class="field">
+              <label class="label" for="phone">Phone Number</label>
+              <input class="input" id="phone" placeholder="(555) 123-4567" type="tel">
+            </div>
+            <div class="field">
+              <label class="label" for="email">Email Address</label>
+              <input class="input" id="email" placeholder="jane@example.com" type="email">
+            </div>
+            <div class="field full">
+              <label class="label" for="address">Business Address / Social Media Link</label>
+              <input class="input" id="address" placeholder="123 Main St or @yourbusiness" type="text">
+            </div>
+            <div class="field">
+              <label class="label" for="state">State</label>
+              <input class="input" id="state" placeholder="TX" type="text">
+            </div>
+            <div class="field">
+              <label class="label" for="zip">Zip Code</label>
+              <input class="input" id="zip" placeholder="78701" type="text">
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Vendor Details</h2>
+          <div class="field full">
+            <label class="label">Date(s) Scheduled to Attend</label>
+            <p class="section-note">Check the day(s) you plan to attend. Booth pricing applies per day.</p>
+            <div class="days">
+              <div class="day-row">
+                <label class="day-item"><input type="checkbox"> Friday, Jul 24, 2026</label>
+                <label class="day-item"><input type="checkbox"> Saturday, Jul 25, 2026</label>
+              </div>
+              <div class="day-row" style="grid-template-columns: 1fr 1fr 1fr;">
+                <label class="day-item"><input type="checkbox"> Sunday, Jul 26, 2026</label>
+              </div>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:14px;">
+            <div class="field full">
+              <label class="label" for="vendorType">Vendor Type</label>
+              <select class="select" id="vendorType">
+                <option selected>Select your vendor type</option>
+                <option>Artisan</option>
+                <option>Food</option>
+                <option>Jewelry</option>
+                <option>Clothing</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label class="label" for="products">Describe Your Products or Services</label>
+              <textarea class="textarea" id="products" placeholder="Tell us what you'll be selling or offering at the event..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Booth &amp; Payment</h2>
+          <div class="grid-2">
+            <div class="field full">
+              <label class="label" for="boothSize">Booth Size Selection</label>
+              <select class="select" id="boothSize">
+                <option selected>Select a booth size</option>
+                <option>10x10</option>
+                <option>10x20</option>
+                <option>Food Truck</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label class="label" for="amount">Amount To Pay ($)</label>
+              <input class="input" id="amount" placeholder="Select a booth size first" type="text">
+            </div>
+            <div class="field full">
+              <label class="label" for="payment">Preferred Payment Method</label>
+              <select class="select" id="payment">
+                <option selected>Select payment method</option>
+                <option>Card</option>
+                <option>Cash App</option>
+                <option>Check</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="section agreement">
+          <h2 class="section-title">Agreements</h2>
+          <p class="agreement-text">To secure your booth space, payment is required once your application is approved. Booth availability is limited.</p>
+          <div class="checkgroup">
+            <label class="check"><input type="checkbox"><span>I agree to submit my payment once my application is approved.</span></label>
+            <hr style="border:0;border-top:1px solid #e5e7eb;width:100%;margin:0;">
+            <p class="agreement-text"><strong>Vendor Receipt Agreement:</strong> Your vendor receipt is sent after payment has been received. We advise you to make payment as soon as you receive your vendor approval email, as spaces are limited.</p>
+            <label class="check"><input type="checkbox"><span>I agree to abide by the vendor receipt instructions.</span></label>
+            <hr style="border:0;border-top:1px solid #e5e7eb;width:100%;margin:0;">
+            <label class="check"><input type="checkbox"><span>I agree to submit payment within 48 hours of approval.</span></label>
+          </div>
+
+          <div style="margin-top:14px;">
+            <div class="label" style="margin-bottom:8px;">Event Instructions &amp; Vendor Terms</div>
+            <div style="font-size:12px; color:#445069; line-height:1.55;">
+              <strong>BEFORE THE EVENT</strong>
+              <ul class="rules">
+                <li><strong>Vendor Approval:</strong> Approval is confirmed while spots are still available. Wait for a confirmation email assigning your booth number.</li>
+                <li><strong>Payment:</strong> Once approved, follow the payment instructions in your confirmation email and keep your receipt for check-in.</li>
+                <li><strong>Booth Setup:</strong> Tables and chairs will be provided when included with your booth. Bring any extra decor or signage for your display, and arrive 1-2 hours before opening to set up.</li>
+                <li><strong>Permits &amp; Products:</strong> All products must be handmade, craft, or artisan-related. Food vendors must have the appropriate health permits and packaging.</li>
+              </ul>
+              <strong>During the event</strong>
+              <ul class="rules">
+                <li>Keep your booth clean, friendly, and inviting.</li>
+                <li>Stay for the full duration of the event.</li>
+                <li>Respect your neighbors -- keep aisles clear and avoid playing loud music.</li>
+                <li>Do not share booths unless pre-approved.</li>
+              </ul>
+              <strong>After the event</strong>
+              <ul class="rules">
+                <li>Only begin breakdown after the event's closing time.</li>
+                <li>Remove all trash and personal items from your booth area.</li>
+                <li>Report any lost items or issues to event staff before leaving.</li>
+              </ul>
+            </div>
+            <label class="check" style="margin-top:12px;"><input type="checkbox"><span>I have read and agree to follow the event instructions and vendor terms listed above.</span></label>
+          </div>
+        </div>
+
+        <div class="submit-wrap">
+          <button class="submit" type="button">Submit Application</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
